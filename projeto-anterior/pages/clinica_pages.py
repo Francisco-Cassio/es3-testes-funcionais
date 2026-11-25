@@ -1,15 +1,3 @@
-"""
-Page Objects da aplicação Clínica Agenda (Vue 3 + Django REST) - Projeto Anterior (Trabalho 2).
-
-Utiliza os atributos id e data-testid adicionados aos componentes Vue:
-  - LoginView.vue: #login-username, #login-password, #login-submit, [data-testid='login-error']
-  - AppHeader.vue: #btn-header-entrar, #header-profile, #btn-logout
-  - InternalDashboard.vue: [data-testid='internal-dashboard'], #internal-eyebrow, #stat-especialidades,
-    #btn-novo-registro, #input-nome-especialidade, #btn-salvar-especialidade, #internal-notice
-  - PatientDashboard.vue: [data-testid='patient-dashboard'], #patient-eyebrow, #filtro-especialidade,
-    [data-testid='slot-card'], [data-testid='btn-agendar-slot'], [data-testid='modal-confirmar'],
-    #btn-confirmar-consulta, #patient-notice, #badge-minhas-consultas, [data-testid='appointment-card']
-"""
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.select import Select

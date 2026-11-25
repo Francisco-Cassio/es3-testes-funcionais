@@ -1,12 +1,3 @@
-"""
-Page Objects do Portal de Matrícula Acadêmica (Desafio A - Trabalho 2).
-
-Boas práticas cumpridas:
-  - Localizadores estáveis (By.ID e By.CSS_SELECTOR com data-testid), zero XPath absoluto
-  - Esperas explícitas (WebDriverWait + expected_conditions), zero time.sleep
-  - Uma classe por tela (LoginMatriculaPage, DisciplinasPage, ComprovantePage)
-  - Asserções ficam exclusivamente no arquivo de teste
-"""
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait

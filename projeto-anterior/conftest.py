@@ -1,6 +1,3 @@
-"""
-Configuração compartilhada do pytest (fixtures) para o Projeto Anterior - Clínica Agenda (Vue + Django).
-"""
 import os
 import pathlib
 import re

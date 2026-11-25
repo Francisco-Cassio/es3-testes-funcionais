@@ -1,18 +1,3 @@
-"""
-DESAFIO A - Trabalho 2: Portal de Matrícula Acadêmica (Selenium + pytest + Page Objects)
-
-Cobre os 10 casos especificados na matriz (CT-A01 a CT-A10) para as regras R1 a R7:
-  - CT-A01: R1 - Login válido abre a oferta de disciplinas
-  - CT-A02: R1 - Login inválido (parametrizado: senha errada, matrícula inexistente, campos vazios)
-  - CT-A03: R2 - Acesso direto a /matricula/disciplinas sem login redireciona para /matricula/login
-  - CT-A04: R3 - Limite 0 disciplinas exibe 'Selecione ao menos uma disciplina.' e não altera vagas
-  - CT-A05: R3/R7 - Limite 1 disciplina efetiva matrícula, gera COMP-NNNNNN e desconta 1 vaga
-  - CT-A06: R3/R7 - Limite 5 disciplinas sem choque efetiva matrícula com as 5 listadas
-  - CT-A07: R3 - Limite 6 disciplinas (acima do máximo) exibe 'Máximo de 5 disciplinas por semestre.'
-  - CT-A08: R4 - Duas disciplinas no mesmo horário (ES3 e RED em SEG-19h) exibe erro de choque
-  - CT-A09: R5 - Disciplina sem vagas (MOB esgotada via API) exibe 'Vagas esgotadas: MOB.'
-  - CT-A10: R6 - Aluno já matriculado no semestre (via API) exibe 'Aluno já possui matrícula neste semestre.'
-"""
 import re
 import pytest
 import requests
@@ -24,7 +9,6 @@ from pages.matricula_pages import ComprovantePage, DisciplinasPage, LoginMatricu
 
 @pytest.fixture(autouse=True)
 def sistema_zerado(base_url):
-    """Garante independência total entre os testes zerando o estado via API antes de cada caso."""
     resp = requests.post(f"{base_url}/api/admin/reset", timeout=5)
     assert resp.status_code == 200
 
@@ -79,7 +63,6 @@ def test_ct_a05_uma_disciplina_sucesso_e_desconta_vaga(driver, base_url):
     assert re.fullmatch(r"COMP-\d{6}", comprovante.codigo_comprovante())
     assert comprovante.disciplinas_listadas() == ["ES3"]
 
-    # Reabre a tela de disciplinas para comprovar que 1 vaga foi descontada na interface
     oferta.abrir_direto()
     assert oferta.vagas_da_disciplina("ES3") == vagas_iniciais - 1
 
@@ -114,7 +97,6 @@ def test_ct_a08_choque_de_horario_exibe_erro(driver, base_url):
     vagas_es3_antes = oferta.vagas_da_disciplina("ES3")
     vagas_red_antes = oferta.vagas_da_disciplina("RED")
 
-    # ES3 e RED ocorrem ambas em SEG-19h
     oferta.selecionar_disciplinas(["ES3", "RED"]).confirmar()
 
     assert oferta.mensagem_erro() == "Choque de horário entre disciplinas selecionadas."
@@ -123,7 +105,6 @@ def test_ct_a08_choque_de_horario_exibe_erro(driver, base_url):
 
 
 def test_ct_a09_disciplina_sem_vagas_exibe_erro(driver, base_url):
-    # Prepara pela API a ocupação das 5 vagas da disciplina MOB
     for idx in range(1, 6):
         r = requests.post(
             f"{base_url}/api/matriculas",
@@ -143,7 +124,6 @@ def test_ct_a09_disciplina_sem_vagas_exibe_erro(driver, base_url):
 
 
 def test_ct_a10_aluno_ja_matriculado_exibe_erro(driver, base_url):
-    # Prepara matrícula prévia para o aluno 20260001 via API
     r = requests.post(
         f"{base_url}/api/matriculas",
         json={"aluno": "20260001", "disciplinas": ["ES3"]},

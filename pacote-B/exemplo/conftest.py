@@ -1,6 +1,3 @@
-"""
-Configuração compartilhada do pytest (fixtures) para o Pacote B - Portal ADS e Inscrições.
-"""
 import os
 import pathlib
 import re

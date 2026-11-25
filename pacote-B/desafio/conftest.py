@@ -1,6 +1,3 @@
-"""
-Configuração compartilhada do pytest (fixtures) para o Desafio B - Inscrições em Minicursos.
-"""
 import os
 import pathlib
 import re

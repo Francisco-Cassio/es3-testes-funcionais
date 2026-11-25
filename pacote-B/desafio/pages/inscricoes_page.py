@@ -1,16 +1,3 @@
-"""
-Page Object da tela de Inscrições em Minicursos (/inscricoes) - Desafio B (Trabalho 2).
-
-Seletores exigidos no Guia do Aluno:
-  - #nome
-  - #email
-  - #curso
-  - #confirmar
-  - #erro
-  - #sucesso
-  - #lista
-  - [data-testid="cancelar-ID"]
-"""
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.select import Select
 from selenium.webdriver.support.ui import WebDriverWait
@@ -53,7 +40,6 @@ class InscricoesPage:
 
     def confirmar(self):
         self.driver.find_element(*self.BOTAO_CONFIRMAR).click()
-        # Aguarda até que #sucesso ou #erro receba texto após o fetch assíncrono
         self.wait.until(
             lambda d: bool(d.find_element(*self.MSG_SUCESSO).text.strip())
             or bool(d.find_element(*self.MSG_ERRO).text.strip())

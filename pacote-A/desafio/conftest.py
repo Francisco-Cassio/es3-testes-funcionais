@@ -1,6 +1,3 @@
-"""
-Configuração compartilhada do pytest (fixtures) para o Desafio A - Portal de Matrícula.
-"""
 import os
 import pathlib
 
@@ -25,7 +22,7 @@ def driver(request):
         opcoes.add_argument("--disable-dev-shm-usage")
     opcoes.add_argument("--window-size=1280,900")
     drv = webdriver.Chrome(options=opcoes)
-    drv.implicitly_wait(0)  # Apenas esperas explícitas (WebDriverWait)
+    drv.implicitly_wait(0)
     yield drv
     rep = getattr(request.node, "rep_call", None)
     if rep is not None and rep.failed:

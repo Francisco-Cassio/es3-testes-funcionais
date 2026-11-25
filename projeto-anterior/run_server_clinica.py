@@ -1,7 +1,3 @@
-"""
-Inicia o servidor local unificado da Clínica Agenda (API Django REST + Frontend Vue 3 SPA)
-na porta 8001 com banco SQLite local para os testes funcionais (Selenium).
-"""
 import mimetypes
 import os
 import sys
@@ -40,7 +36,6 @@ from seed_clinica import popular_dados
 
 @csrf_exempt
 def api_reset_view(request):
-    """Endpoint utilitário para restaurar rapidamente o estado inicial entre os testes funcionais."""
     from agendamentos.models import Consulta, Especialidade, HorarioGerado, StatusHorario
 
     Consulta.all_objects.all()._raw_delete(Consulta.all_objects.db)
@@ -55,7 +50,6 @@ def api_reset_view(request):
 
 
 def spa_view(request, resource=""):
-    """Serve os arquivos estáticos do build do Vue (frontend/dist) ou fallback para index.html."""
     caminho = (FRONTEND_DIST / resource.lstrip("/")).resolve()
     if resource and caminho.is_file() and str(caminho).startswith(str(FRONTEND_DIST.resolve())):
         ctype, _ = mimetypes.guess_type(str(caminho))
